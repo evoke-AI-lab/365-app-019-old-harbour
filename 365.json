@@ -1,14 +1,32 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "old-harbour",
+  "name": {
+    "zh-HK": "這裏曾經是海嗎？",
+    "en": "Was This the Sea?"
+  },
+  "tagline": {
+    "zh-HK": "今天站立的地方，在舊地圖中是哪裏？",
+    "en": "Was the ground beneath your feet once open water?"
+  },
+  "description": {
+    "zh-HK": "把同一枚圖釘放在四幅九龍半島歷史地圖上，拉動分界線，從地標、海岸線和位置誤差找出改變的時段。",
+    "en": "Track a pin across four historical Kowloon maps. Compare landmarks and shifting coastlines, then explain what the evidence can date."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "cross",
+    "stem"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-019-old-harbour",
+  "author": "DD365",
   "screenshots": []
 }
