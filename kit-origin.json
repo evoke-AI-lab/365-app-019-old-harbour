@@ -1,0 +1,21 @@
+{
+  "base": "e9e974378e0abadd72e73ffe82dda678a04d3da3",
+  "template": "a87e56224376c06cb071f1519522f79638ee5ccd",
+  "origin": {
+    "template": "https://github.com/evoke-AI-lab/365-app-template",
+    "revision": "1ac2d7291f291a170032b360b342a7d3626c49c7",
+    "series": "january",
+    "id": "019",
+    "slug": "old-harbour",
+    "sha256": "fe847f606a7ba9e7f3ba999de7fc3baf540ad0599a3f5919d470996eebdd0f6b"
+  },
+  "subject": "harbour",
+  "codes": [
+    "garden",
+    "find",
+    "album",
+    "map",
+    "story",
+    "book"
+  ]
+}

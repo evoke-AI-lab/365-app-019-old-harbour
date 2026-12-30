@@ -2,114 +2,15 @@ import { geo } from './geo.js'
 export { geo }
 export const bounds = [834845, 816885, 838195, 820235]
 export const sites = [
-  {
-    at: [836800, 818053],
-    name: ['香港體育館', 'Hong Kong Coliseum'],
-    clue: [
-      '在 1947 年圖找紅磡灣。再在 1963 年圖找出表示填海工程的英文。',
-      'Find Hung Hom Bay on the 1947 map. Look for English lettering about reclamation in 1963.',
-    ],
-    read: [
-      '1947 年圖把這裏畫在灣內。1963 年圖把這一帶列為填海工程範圍。1970 年圖的海堤輪廓較清晰，不能據此推算體育館落成年份。',
-      'This lies in the bay in 1947. The 1963 map labels reclamation in this area. The 1970 outline is clearer but cannot date the construction of the stadium.',
-    ],
-  },
-  {
-    at: [836018, 818144],
-    name: ['香港天文台百周年紀念大樓', 'HKO Centenary Building'],
-    clue: [
-      '在不同版本尋找天文台的英文名稱，看看海岸相對它移向哪一方。',
-      'Find the Observatory label. Which way does the shore move relative to it?',
-    ],
-    read: [
-      '天文台一帶在早期圖中已位於陸上。今天的大樓位置只是定位參照，舊圖上的建築物未必是同一幢。',
-      'The Observatory area is on land in the early maps. A modern building anchors the pin, but an earlier footprint need not be that same building.',
-    ],
-  },
-  {
-    at: [836366, 817651],
-    name: ['尖沙咀中心', 'Tsim Sha Tsui Centre'],
-    clue: [
-      '在 1947 年和 1963 年找火車路軌，沿東面海岸向南追蹤。',
-      'Follow the eastern shore south along the railway in 1947 and 1963.',
-    ],
-    read: [
-      '留意圖釘距離海邊很近，圖上岸線和填海界線的意思可能不同。接近界線時，可以把判斷列作待查。',
-      'The pin is near the shore. A reclamation boundary can differ from the waterline. Mark uncertain evidence for follow-up.',
-    ],
-  },
-  {
-    at: [835477, 819269],
-    name: ['油麻地戲院', 'Yau Ma Tei Theatre'],
-    clue: [
-      '以 1892 年的岸線為起點，再找 1947 年的街道和碼頭。',
-      'Start from the 1892 coastline. Find streets and piers on the 1947 sheet.',
-    ],
-    read: [
-      '1892 年這個位置靠近岸線。1947 年的街道已向西伸展。比較兩圖可以討論岸線變化，不能把戲院建成年份當作填海年份。',
-      'The site was near the shore in 1892. By 1947 streets extend westward. A theatre construction date would not date reclamation.',
-    ],
-  },
-  {
-    at: [837614, 818345],
-    name: ['黃埔號', 'The Whampoa'],
-    clue: [
-      '找船塢的英文標記。圖中哪些形狀可能是伸入陸地的水域？',
-      'Find the dock labels. Which shapes might be water extending into land?',
-    ],
-    read: [
-      '船塢區同時有陸地、構築物和水面。先辨認船塢的邊，再考慮圖釘的位置是否足以作出判定。',
-      'A dock complex includes buildings, land and water. Check its edges before deciding if this pin is unambiguous.',
-    ],
-  },
-  {
-    at: [835531, 818095],
-    name: ['九龍公園體育館', 'Kowloon Park Sports Centre'],
-    clue: [
-      '留意 1892 年的軍事用地。在 1947 年圖尋找彌敦道和兵房。',
-      'Locate the military land in 1892, then Nathan Road and the barracks in 1947.',
-    ],
-    read: [
-      '這一帶在早期圖已是陸地。改變的可以是土地用途，未必是海岸位置。',
-      'The early maps show land here. Land use can change even if the coast does not cross the pin.',
-    ],
-  },
-  {
-    at: [835092, 818345],
-    name: ['香港西九龍站', 'Hong Kong West Kowloon Station'],
-    clue: [
-      '先找 1947 年圖西邊的防波堤，再看南北兩端的岸線。',
-      'Look for the western breakwater on the 1947 sheet. Trace the coast to the north and south.',
-    ],
-    read: [
-      '防波堤內的水面仍然是水域。1892 年圖西邊有圖框和空白，不能只憑空白判斷。',
-      'Sheltered water is still water. The 1892 margin and unmarked areas cannot be classified from blank space alone.',
-    ],
-  },
-  {
-    at: [836342, 818006],
-    name: ['香港科學館', 'Hong Kong Science Museum'],
-    clue: [
-      '在 1963 年圖比較圖釘、鐵路和工程邊界，放大後是否更容易判讀？',
-      'Compare the railway, pin and works boundary in 1963. Does zooming help?',
-    ],
-    read: [
-      '鐵路以東有狹長線條，可能標示堤岸或界線。把不確定的地方和原因寫下，比猜一個年份可靠。',
-      'Narrow marks east of the railway may indicate a seawall or boundary. Document the ambiguity before trying to date a change.',
-    ],
-  },
-  {
-    at: [836563, 817836],
-    name: ['千禧新世界香港酒店', 'New World Millennium Hong Kong Hotel'],
-    clue: [
-      '比較 1963 年和 1970 年圖上紅磡灣南面的斜線及海岸。',
-      'Compare the diagonal edges south of Hung Hom Bay in 1963 and 1970.',
-    ],
-    read: [
-      '界線包圍某處，不代表當時工程已經完成。若要確定實際完工時間，還需要工程紀錄或有日期的照片。',
-      'An enclosed boundary does not prove completion. Check works records or dated photographs to determine when work finished.',
-    ],
-  },
+  { at: [836800, 818053], name: 'location0name', clue: 'location0clue', read: 'location0read' },
+  { at: [836018, 818144], name: 'location1name', clue: 'location1clue', read: 'location1read' },
+  { at: [836366, 817651], name: 'location2name', clue: 'location2clue', read: 'location2read' },
+  { at: [835477, 819269], name: 'location3name', clue: 'location3clue', read: 'location3read' },
+  { at: [837614, 818345], name: 'location4name', clue: 'location4clue', read: 'location4read' },
+  { at: [835531, 818095], name: 'location5name', clue: 'location5clue', read: 'location5read' },
+  { at: [835092, 818345], name: 'location6name', clue: 'location6clue', read: 'location6read' },
+  { at: [836342, 818006], name: 'location7name', clue: 'location7clue', read: 'location7read' },
+  { at: [836563, 817836], name: 'location8name', clue: 'location8clue', read: 'location8read' },
 ]
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
 const limit = ([x, y]) => [
@@ -127,7 +28,21 @@ export const project = (v, [x, y]) => [v.w / 2 + (x - v.x) * v.k, v.h / 2 - (y -
 export const invert = (v, [x, y]) => [v.x + (x - v.w / 2) / v.k, v.y - (y - v.h / 2) / v.k]
 export const register = (i, [x, y]) => [(x - geo[i].west) / geo[i].spanX, (geo[i].north - y) / geo[i].spanY]
 export const entry = (s) => s.files[s.site]
-const empty = () => ({ marks: [-1, -1, -1, -1], claim: '', source: '', opened: false })
+export const radii = [30, 60, 120]
+const empty = () => ({
+  marks: [-1, -1, -1, -1],
+  notes: ['', '', '', ''],
+  spots: [null, null, null, null],
+  pair: null,
+  claim: '', source: '', opened: false,
+})
+export const hasWork = f => f.marks.some(x => x >= 0) || !!(f.claim || f.source || f.pair || f.notes.some(Boolean) || f.spots.some(Boolean))
+export const inBounds = ([x,y]) => x >= bounds[0] && y >= bounds[1] && x <= bounds[2] && y <= bounds[3]
+export function recordSpot(s, point) {
+  if (!inBounds(point)) return false
+  entry(s).spots[s.lead] = limit(point)
+  return true
+}
 export function initial() {
   return {
     site: 0,
@@ -140,6 +55,7 @@ export function initial() {
     lead: 1,
     mode: 'map',
     circle: false,
+    radius: 60,
   }
 }
 export function adjust(s, center, span = s.span) {
@@ -176,6 +92,64 @@ export function interval(marks) {
 const num = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi
 const validPoint = (p) =>
   Array.isArray(p) && p.length === 2 && num(p[0], bounds[0], bounds[2]) && num(p[1], bounds[1], bounds[3])
+// The optional pair belongs to one site. Until it is pinned by the reader,
+// favour the narrowest non-conflicting observations. Never substitute a work
+// boundary or a blank area for either observation.
+export function pairFor(f) {
+  if (f.pair) return f.pair.slice()
+  if (interval(f.marks)) return [f.marks.lastIndexOf(0), f.marks.indexOf(1)]
+  const readings = f.marks.flatMap((v, i) => v < 0 ? [] : [i])
+  if (readings.length > 1) return [readings[0], readings.at(-1)]
+  return readings[0] === 3 ? [1, 3] : [readings[0] ?? 1, 3]
+}
+export function pickPair(f, side, value) {
+  const [a, b] = pairFor(f)
+  f.pair = side ? [Math.min(a, value - 1), value] : [value, Math.max(b, value + 1)]
+}
+export function assess(f) {
+  const [a, b] = pairFor(f)
+  const [early, late] = [f.marks[a], f.marks[b]]
+  const land = f.marks.indexOf(1)
+  if (land >= 0 && f.marks.lastIndexOf(0) > land) return 'conflict'
+  if (early === -1 || late === -1) return 'missing'
+  if (early === 3 || late === 3) return 'unclear'
+  if (early === 2 || late === 2) return 'works'
+  if (early === late) return 'stable'
+  const [first, last] = interval(f.marks)
+  return geo[a].year === first && geo[b].year === last ? 'bracket' : 'wider'
+}
+
+// The lesson 004 shore exercise uses these same nine pins. Its two-sheet
+// comparisons are an optional reading prompt, independent of the A/B claim.
+// The original pier exercise has no equivalent land/works class here.
+const comparisons = [
+  [[1,2], [0,2]], [[1,2], [1,1]], [[1,2], [0,2]],
+  [[0,1], [0,1]], [[1,2], [0,1]], [[0,1], [1,1]],
+  [[0,2], [null,null]], [[1,3], [1,1]], [[1,2], [0,2]],
+]
+export function reviewEvidence(s) {
+  const f = entry(s)
+  const [pair, example] = comparisons[s.site] || [pairFor(f), [null,null]]
+  const missing = pair.filter(i => f.marks[i] < 0)
+  const revisit = pair.filter((i,j) => example[j] !== null && f.marks[i] !== 3 && f.marks[i] !== example[j])
+  const untraced = pair.filter(i => !f.notes[i].trim() && !f.spots[i])
+  const result = (reason, years = pair) => ({pair:pair.slice(), reason, years:years.slice()})
+  if (missing.length) return result('Missing', missing)
+  if (pair.every(i => f.marks[i] === 3)) return result('Unsure')
+  if (revisit.length) return result('Revisit', revisit)
+  if (untraced.length) return result('Trace', untraced)
+  return result('Discuss')
+}
+// Keep the pin centred and all observed clues inside equal-sized evidence
+// windows. The side length refers to the same HK1980 grid on all four scans.
+export function evidenceSpan(s, w, h) {
+  const [x, y] = pin(s)
+  const k = Math.max(w, h * 0.9)
+  const deltas = entry(s).spots.filter(Boolean).map(([e,n]) => Math.max(
+    Math.abs(e-x) * k / w, Math.abs(n-y) * k / h,
+  ))
+  return Math.max(1480, Math.ceil(Math.max(0, ...deltas) / 0.375))
+}
 function record(x) {
   if (
     !x ||
@@ -187,7 +161,15 @@ function record(x) {
   )
     return null
   if (!Array.isArray(x.marks) || x.marks.length !== 4 || !x.marks.every((v) => num(v, -1, 3))) return null
-  return { marks: x.marks.slice(), claim: x.claim, source: x.source, opened: x.opened }
+  // v1 files before the evidence notebook have only marks, claim, source, opened.
+  const { notes, spots, pair } = { ...empty(), ...x }
+  if (!Array.isArray(notes) || notes.length !== 4 || !notes.every(n => typeof n === 'string' && n.length <= 120)) return null
+  if (!Array.isArray(spots) || spots.length !== 4 || !spots.every(p => p === null || validPoint(p))) return null
+  if (pair !== null && (!Array.isArray(pair) || pair.length !== 2 || !num(pair[0],0,2) || !num(pair[1],1,3) || pair[0] >= pair[1])) return null
+  return {
+    marks: x.marks.slice(), notes: notes.slice(), spots: spots.map(p => p && p.slice()), pair: pair && pair.slice(),
+    claim: x.claim, source: x.source, opened: x.opened,
+  }
 }
 export function clean(x) {
   if (
@@ -206,6 +188,7 @@ export function clean(x) {
     x.years[0] === x.years[1] ||
     !x.years.every((n) => num(n, 0, 4)) ||
     typeof x.circle !== 'boolean' ||
+    (x.radius !== undefined && !radii.includes(x.radius)) ||
     !['map', 'story', 'book'].includes(x.mode)
   )
     return null
@@ -223,5 +206,58 @@ export function clean(x) {
     lead: x.lead,
     mode: x.mode,
     circle: x.circle,
+    radius: x.radius ?? 60,
   }
+}
+
+// Use the actual west, north and independent spans for every tile. Its outer
+// bounds already incorporate the world-file half-pixel offset.
+export function rasterWindow(v, sheet, width, height) {
+  const [x, y] = project(v, [sheet.west, sheet.north])
+  const w = sheet.spanX * v.k, h = sheet.spanY * v.k
+  const l = Math.max(0,x), t = Math.max(0,y)
+  const r = Math.min(v.w,x+w), b = Math.min(v.h,y+h)
+  if (l >= r || t >= b) return null
+  return [
+    (l-x)*width/w, (t-y)*height/h, (r-l)*width/w, (b-t)*height/h,
+    l, t, r-l, b-t,
+  ]
+}
+
+export const modelGrid = { west:834840, north:820240, spanX:3360, spanY:3360 }
+// The bundled geometry is simplified after original site centres are recorded.
+// A strict one-metre matching limit accounts for rounding and simplification.
+// This never changes the pin and never targets a student-selected position.
+export function referenceOutlines(polygons) {
+  const outlines = Array(sites.length).fill(null)
+  const nearest = Array(sites.length).fill(1)
+  for (const [, ...points] of polygons) {
+    let area=0, u=0, v=0
+    for (let i=0, j=points.length-2; i<points.length; j=i,i+=2) {
+      const cross=points[j]*points[i+1]-points[i]*points[j+1]
+      area+=cross
+      u+=(points[j]+points[i])*cross
+      v+=(points[j+1]+points[i+1])*cross
+    }
+    if (!area) continue
+    const e=modelGrid.west+u/(3*area), n=modelGrid.north-v/(3*area)
+    sites.forEach(({at},i) => {
+      const gap=Math.hypot(e-at[0],n-at[1])
+      if (gap >= nearest[i]) return
+      nearest[i]=gap
+      outlines[i]=Array.from({length:points.length/2},(_,j)=>[modelGrid.west+points[2*j],modelGrid.north-points[2*j+1]])
+    })
+  }
+  return outlines
+}
+
+const winds = ['N','NE','E','SE','S','SW','W','NW']
+export function offset(s,i) {
+  const clue = entry(s).spots[i]
+  if (!clue) return null
+  const [x,y] = pin(s)
+  const dx = clue[0]-x, dy = clue[1]-y
+  const metres = Math.round(Math.hypot(dx,dy))
+  const direction = metres ? winds[(Math.round(4*Math.atan2(dx,dy)/Math.PI)+8)%8] : null
+  return { metres, direction }
 }

@@ -1,394 +1,485 @@
+/* A field atlas. The common Hillman bar, guide and project actions stay in charge. */
 body.w3.harbour {
-  --paper: #f3efe7;
-  --white: #fffefa;
-  --ink: #122f3d;
-  --sub: #576068;
-  --line: #d8d7cd;
-  --accent: #993e24;
-  --soft: #f9e6d7;
-  --dim: #e8e4dc;
-  --e: 15px;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(#8c80520b 1px, transparent 1px), linear-gradient(90deg, #8c80520b 1px, transparent 1px);
-  background-size: 36px 36px;
+  --paper:#f4f1e9;
+  --white:#fffefa;
+  --ink:#123745;
+  --sub:#495e62;
+  --line:#d6d6c9;
+  --accent:#a33a1d;
+  --soft:#faeada;
+  --dim:#eae7df;
+  --sea:#153d49;
+  --wash:#e5efea;
+  --gold:#ffd6a2;
+  --e:18px;
+  --shadow:0 2px 2px #09272108,0 9px 26px #233b350d;
+  font-size:16px;
+  background-color:var(--paper);
+  background-image:linear-gradient(#80502008 1px,transparent 1px),linear-gradient(90deg,#80502008 1px,transparent 1px);
+  background-size:34px 34px;
 }
-.harbour .studioHead .sign {
-  background: #193b4b;
+/* Keep the navigation and map on one track when WebKit recomputes the
+   studio's responsive padding after rotating a tablet or resizing a window. */
+@media screen {
+  body.w3.harbour #studio {display:grid;grid-template-columns:minmax(0,1fr)}
+  body.w3.harbour #studio .investigate {width:100%}
+  body.w3.harbour #studio .investigate nav button {font-size:14px}
 }
-.harbour .titleRow {
-  margin: 1px 0 16px;
-  align-items: end;
+.harbour #workspace {padding-bottom:8px}
+.harbour :is(.note,.field > span:first-child,small) {font-size:14px}
+.harbour #workspace h2 {font-size:19px;letter-spacing:0;line-height:1.38}
+.harbour #workspace label, .harbour #workspace button {min-width:0}
+.harbour #workspace button.square {min-width:44px}
+.harbour #workspace button,.harbour #workspace input {min-height:44px}
+.harbour #workspace button {font-size:15px}
+.harbour #workspace :is(button,select,textarea):focus-visible {outline-color:#187aba}
+.harbour .siteHeader {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:20px 1px 18px;
 }
-.harbour .titleRow h2 {
-  font-family: Georgia, 'Songti TC', serif;
-  letter-spacing: 0;
-  margin-top: 4px;
+.harbour .where, .harbour .siteControl, .harbour .evidenceTools,
+.harbour .circleStrip, .harbour .readout, .harbour .readout > span,
+.harbour .leadClue h2,.harbour .notebook h2 {display:flex;align-items:center}
+.harbour .where {min-width:0;gap:13px}
+.harbour .siteTitle {min-width:0}
+.harbour .siteControl {
+  position:relative;
+  gap:10px;
+  width:fit-content;
+  min-height:44px;
+  margin-top:-6px;
+  max-width:100%;
+  border-radius:6px;
 }
-.harbour .siteSelect {
-  width: min(44%, 360px);
+.harbour .siteControl b {
+  font:750 clamp(23px,2.15vw,32px)/1.22 Georgia,'Songti TC',serif;
+  overflow-wrap:anywhere;
 }
-.harbour .siteSelect label,
-.harbour .years label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.harbour .siteControl svg {color:var(--accent);margin-top:2px}
+.harbour .siteControl:focus-within {outline:3px solid #187aba;outline-offset:3px}
+.harbour .siteControl:hover b {color:var(--accent)}
+.harbour .siteControl #site {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
 }
-.siteSelect .field > span,
-.harbour .years label > span {
-  white-space: nowrap;
+.harbour .coordinates {color:var(--sub);display:block;font-size:14px;line-height:1.4}
+.harbour .evidenceTools {gap:8px;margin-left:auto;flex-shrink:0}
+.harbour .siteHeader .freePin {flex-shrink:0;color:var(--accent);background:transparent;border-color:transparent}
+.harbour .siteHeader button[aria-pressed=true],.harbour .circleStrip button[aria-pressed=true],
+.harbour .classify button[aria-pressed=true],.harbour .mapnav button[aria-pressed=true],
+.harbour .checkPicker button[aria-pressed=true],.harbour .spotActions button[aria-pressed=true] {
+  color:#fffefa;background:var(--sea);border-color:var(--sea);
 }
-.harbour .siteSelect select {
-  min-width: 0;
+.harbour .circleStrip {
+  background:var(--wash);border:1px solid #bcd2c8;padding:7px 12px;gap:16px;
+  margin:-5px 0 16px;border-radius:14px;
 }
-.harbour .atlas {
-  grid-template-columns: minmax(0, 1fr) clamp(322px, 27vw, 394px);
+.harbour .circleStrip > div {display:flex;gap:5px;flex-shrink:0}
+.harbour .circleStrip p {font-size:14px;line-height:1.48}
+.harbour .circleStrip button {padding:6px 11px;font-variant-numeric:tabular-nums}
+.harbour .atlas {grid-template-columns:minmax(0,1fr) clamp(330px,28vw,406px);gap:18px}
+.harbour .panel:is(.mapFrame,.inspect) {overflow:hidden;background:var(--sea);border-color:var(--sea);color:#fffefa}
+.harbour .years {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  padding:9px 14px;
+  gap:10px;
 }
-.harbour .panel:is(.mapFrame, .inspect) {
-  overflow: hidden;
-  background: #153847;
-  border-color: #1b3b46;
-  color: #fffcf6;
-}
-.years {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 9px 14px;
-  gap: 8px;
-}
-.harbour .years label > span:first-child {
-  color: #fff7e8;
-}
+.harbour .mapSelect,.harbour .mapSelect label {display:flex;align-items:center;gap:10px;min-width:0}
+.harbour .mapSelect:last-child {flex-direction:row-reverse}
+.harbour .years label {position:relative;flex:1 1 auto;max-width:208px}
+.harbour .years label > span {white-space:nowrap;color:#ffe7c3}
+.harbour .mapSelect .sheetCode {font:550 14px/1.2 var(--mono);color:#ffdfa8;white-space:nowrap}
 .harbour .years select {
-  font-family: var(--mono);
-  color: #fffefa;
-  font-size: 15px;
-  background: #ffffff0f;
-  border-color: #ffffff45;
-  min-width: 0;
-  max-width: 220px;
-  border-radius: 10px;
+  padding:7px 28px 7px 12px;
+  appearance:none;-webkit-appearance:none;
+  border:1px solid #ffffff63;
+  background:#ffffff0d;
+  color:#fffefa;
+  min-height:44px;
+  font-size:16px;
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  flex:1;
 }
-.harbour .years option {
-  color: var(--ink);
+.harbour .years option {color:var(--ink);background:var(--white)}
+.harbour .years label:after {
+  position:absolute;content:'';pointer-events:none;
+  width:7px;height:7px;right:13px;top:calc(50% - 6px);
+  transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;
 }
-.years label:last-child {
-  flex-direction: row-reverse;
+.harbour :is(.years,.yearTitle) button,.harbour .revealBar button {color:white;background:transparent;border-color:transparent}
+.harbour .years button {background:#ffffff12}
+.harbour .revealBar,.harbour .yearTitle {
+  display:flex;gap:10px;align-items:center;
+  padding:5px 12px;justify-content:space-between;
 }
-.harbour :is(.years, .bar, .yearTitle) button {
-  color: white;
-  background: transparent;
-  border-color: transparent;
-}
-.harbour .mapFrame .bar,
-.harbour .yearTitle {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 3px 10px;
-}
-.harbour .mapFrame input {
-  accent-color: #ffd4a2;
-}
-.pane {
-  position: relative;
-  background: #e2dfd5;
-}
+.harbour .yearTitle {padding:9px 13px}
+.harbour .yearTitle > div {display:flex;align-items:center;gap:15px}
+.harbour .yearTitle b {font:740 25px/1.1 var(--mono);color:white}
+.harbour .yearTitle span {font:600 15px var(--mono);color:var(--gold)}
+.harbour .pane {position:relative;background:#e7e0cc;isolation:isolate}
 .harbour #chart {
-  width: 100%;
-  height: clamp(385px, 52vh, 635px);
-  display: block;
-  touch-action: none;
-  cursor: grab;
+  width:100%;
+  height:clamp(392px,51svh,630px);
+  display:block;
+  touch-action:none;
+  cursor:ew-resize;
 }
-.harbour #chart:focus-visible {
-  outline-offset: -4px;
+.harbour .inspect #chart {cursor:default;height:clamp(361px,47svh,588px);touch-action:pan-y}
+.harbour [data-tool="pan"] #chart {cursor:grab;touch-action:none}
+.harbour [data-tool="pan"] #chart:active {cursor:grabbing}
+.harbour :is([data-tool="spot"],[data-tool="place"]) #chart {cursor:crosshair;touch-action:none}
+.harbour #chart:focus-visible,.harbour .pane #chart.guide-target {outline-offset:-5px}
+.harbour .mapnav {
+  display:grid;
+  position:absolute;
+  top:50%;right:11px;transform:translateY(-50%);
+  gap:5px;
 }
-.mapnav {
-  display: grid;
-  position: absolute;
-  top: 66px;
-  right: 12px;
-  gap: 6px;
+.harbour .mapnav button {border-radius:11px;border-color:#17394730;box-shadow:0 3px 8px #1739471d}
+.harbour .mapPrompt {
+  position:absolute;
+  display:flex;align-items:center;gap:6px;
+  margin:0 auto;inset:auto 9px 9px;
+  max-width:515px;padding:3px 5px 3px 14px;
+  background:#102f3df7;color:white;border-radius:12px;
+  box-shadow:0 4px 12px #0003;
+  font-size:14px;line-height:1.45;
 }
-.harbour .mapnav button {
-  min-width: 40px;
-  height: 40px;
-  min-height: 40px;
-  border-radius: 10px;
+.harbour .mapPrompt button {color:white;margin-left:auto}
+.harbour #outside {
+  position:absolute;top:51px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:white;font-size:14px;
+  padding:6px 12px;border-radius:12px;
 }
-.pinPanel .row i {
-  width: 13px;
-  height: 13px;
-  background: #b23920;
-  border: 2px solid white;
-  box-shadow: 0 0 0 2px #b23920;
-  border-radius: 50%;
+.harbour .revealBar button {white-space:nowrap;flex:none;gap:4px;padding:6px 8px;line-height:1.1}
+.harbour .revealBar button:last-child {flex-direction:row-reverse}
+.harbour .revealBar button:hover,.harbour .years button:hover,.harbour .yearTitle button:hover {background:#ffffff19}
+.harbour .revealBar input {accent-color:var(--gold);flex:1;min-width:0}
+.harbour .readout {
+  background:#0f323e;
+  padding:7px 15px;gap:14px;
+  font-size:14px;
 }
-.pinPanel .gridref {
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  font-weight: 650;
-  color: #86422c;
+.harbour .readout > span {gap:9px}
+.harbour .readout output {margin-left:auto;color:#ffdcaa;font-weight:620}
+.harbour .readout button {
+  gap:7px;padding:6px 12px;background:transparent;color:white;border-color:#8ba5a9;
 }
-.harbour .selected {
-  background: #173947;
-  color: #fff;
-  border-color: #173947;
+.harbour .readout button[aria-pressed=true] {background:var(--soft);color:var(--accent)}
+.harbour .logPanel {overflow:hidden}
+.harbour .leadClue {
+  background:linear-gradient(118deg,#f8e6cf,#f7e1c8);
+  border-bottom:1px solid #e4cbae;
+  padding:18px 20px 19px;
 }
-.pinPanel p:not(.note) {
-  font-size: 16px;
-  line-height: 1.65;
+.harbour .leadClue h2,.harbour .notebook h2 {gap:9px;color:#863718}
+.harbour .leadClue p {margin-top:8px;line-height:1.65;color:#503a28}
+.harbour :is(.journal,.fieldBook,.notebook,.evidencePanel) {
+  padding:19px 20px;
+  display:grid;
+  gap:15px;
+  align-content:start;
+  min-width:0;
 }
-.harbour .roll h3 {
-  font-size: 17px;
+.harbour .fieldBook > *, .harbour .journal > *, .harbour .notebook > *,
+.harbour .evidencePanel > * {min-width:0}
+.harbour .count {
+  font-size:14px;white-space:nowrap;flex:none;
+  color:#34545a;background:var(--wash);
+  padding:3px 9px;border-radius:8px;font-weight:690;
 }
-.thumbnails {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  min-width: 0;
+.harbour .thumbnails {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
 }
-.harbour .thumb,
-.harbour .sheet {
-  display: block;
-  position: relative;
-  padding: 0;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  border-radius: 9px;
-  min-width: 0;
+.harbour .thumb,.harbour .sheet {
+  display:block;position:relative;
+  padding:0;border:1px solid #c8c9bc;overflow:hidden;
+  border-radius:11px;min-width:0;
+  width:100%;
 }
 .harbour .thumb canvas {
-  width: 100%;
-  height: 70px;
-  background: #dad4c2;
+  background:#ddd8ca;
+  width:100%;
+  height:clamp(70px,9.7svh,112px);
 }
-.harbour .thumb span,
-.harbour .sheet span {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px;
+.harbour .thumb > span,.harbour .sheet > span {
+  display:flex;gap:5px;align-items:center;
+  justify-content:space-between;
+  padding:9px;
 }
-.thumb b,
-.sheet b,
-.yearTitle b {
-  font: 720 16px/1.1 var(--mono);
+.harbour .thumb b,.harbour .sheet b {font:740 17px/1.1 var(--mono)}
+.harbour .thumb small {font-weight:560;color:var(--sub)}
+.harbour .thumb i {
+  position:absolute;top:6px;right:6px;padding:5px;
+  color:white;background:var(--sea);border-radius:7px;
 }
-.thumb small {
-  font-size: 12px;
-  color: var(--sub);
+.harbour .thumb[data-status="3"] small {color:#853712}
+.harbour .thumb:not([data-status="-1"]) > span {background:#e4efe8}
+.harbour .thumb[data-status="3"] > span {background:#f9e6cc}
+.harbour #workspace .proceed {min-height:48px;font-size:16px;flex-direction:row-reverse}
+.harbour .sourceRow {
+  display:flex;flex-wrap:wrap;gap:4px 18px;
+  margin-top:15px;justify-content:space-between;
 }
-.harbour .attribution {
-  margin: 14px 0;
+.harbour .inspect .roll {padding:12px}
+.harbour .inspect .thumbnails {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.harbour .inspect .thumb {border:2px solid transparent}
+.harbour .inspect .thumb[aria-current] {border-color:#ffd08a;box-shadow:0 0 0 2px #ffd08a}
+.harbour .inspect .thumb[aria-current] > span {background:#ffeac8}
+.harbour .inspect .thumb canvas {height:clamp(55px,7.2svh,92px)}
+.harbour .classify {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.harbour #workspace .classify button {min-height:48px;padding:8px}
+.harbour .markHelp {margin-top:-7px}
+.harbour .observationTip {
+  display:flex;gap:10px;align-items:start;
+  font-size:15px;line-height:1.55;background:var(--soft);color:#613a27;
+  border-radius:11px;padding:12px 13px;
 }
-.harbour .yearTitle {
-  padding: 7px 12px;
-  text-align: center;
+.harbour .observationTip svg {margin-top:3px}
+.harbour .logPanel .field > span:first-child {font-size:16px;color:var(--ink)}
+.harbour .logPanel textarea {line-height:1.55;resize:vertical;min-height:79px}
+.harbour .spotActions {display:flex;gap:8px}
+.harbour .spotActions button:first-child {flex:1}
+.harbour .spotActions button:first-child:not([aria-pressed=true]) {color:var(--accent)}
+.harbour .datesPair,.harbour .ctrlGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.harbour .eachSheet {display:grid;gap:9px;min-width:0}
+.harbour .eachSheet label {display:flex;align-items:center;gap:9px;position:relative}
+.harbour .eachSheet label > span {color:var(--accent);flex-shrink:0}
+.harbour .eachSheet select {
+  appearance:none;-webkit-appearance:none;height:44px;min-height:44px;
+  padding:6px 28px 6px 10px;font-family:var(--mono);font-size:17px;
 }
-.yearTitle b {
-  font-size: 21px;
-  color: #fff;
+.harbour .eachSheet label::after {
+  position:absolute;content:'';right:13px;bottom:20px;pointer-events:none;
+  width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:rotate(45deg);
 }
-.yearTitle span {
-  margin-left: 12px;
-  font: 580 13px var(--mono);
-  color: #f0caaa;
+.harbour .sheet canvas {width:100%;height:clamp(168px,24svh,278px)}
+.harbour .sheet b {font-size:16px;color:var(--ink);font-family:inherit}
+.harbour .sheet small {font:550 14px var(--mono);color:var(--sub);margin-left:auto}
+.harbour .sheet span {gap:9px;padding:12px;background:#f7f5ed}
+.harbour .pairCaption,.harbour .ctrlCaption {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:5px 13px;color:var(--sub);font-size:14px;
 }
-.inspect .roll {
-  padding: 13px;
+.harbour .pairCaption {margin-top:-4px}
+.harbour .pairCaption button {padding:5px;color:var(--accent)}
+.harbour .verdict {padding:15px 17px;background:var(--wash);border-radius:14px}
+.harbour .verdict p {margin-top:6px;line-height:1.6}
+.harbour .verdict small {display:inline-block;line-height:1.5;color:#57351f;background:#fff5df;margin:8px 7px 0 0;padding:4px 9px;border-radius:8px}
+.harbour .ledger .between {padding:4px 0 10px}
+.harbour .ledger button {
+  display:grid;width:100%;
+  grid-template-columns:55px minmax(84px,auto) minmax(0,1fr) 18px;
+  gap:8px;
+  background:transparent;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  padding:10px 0;text-align:left;
 }
-.inspect .thumbnails {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.harbour .ledger b {font:700 16px var(--mono);color:var(--accent)}
+.harbour .ledger button span:nth-of-type(2) {color:var(--sub);font-weight:490;overflow-wrap:anywhere}
+.harbour .ledger button span svg {display:inline;vertical-align:middle;margin-right:6px;color:var(--accent)}
+.harbour .ledger button:hover {background:var(--paper)}
+.harbour .interpret {
+  display:grid;gap:11px;padding:14px;border-radius:13px;line-height:1.58;
+  background:var(--wash);font-size:15px;
 }
-.harbour .inspect .thumb {
-  border: 2px solid transparent;
+.harbour .interpret h3 {font-size:16px}
+.harbour .interpret strong {color:#793619}
+.harbour .interpret .trace {
+  display:block;overflow:hidden;border:1px solid #b2c0b9;
+  border-radius:9px;padding:0;color:var(--ink);
 }
-.harbour .inspect .thumb.current {
-  border: 2px solid #f8b56a;
-  background: #feecda;
+.harbour .trace canvas {width:100%;aspect-ratio:4/1;display:block;height:auto}
+.harbour .trace > span {
+  display:flex;gap:9px;align-items:center;padding:8px 11px;min-height:44px;
 }
-.harbour .inspect #chart {
-  height: clamp(345px, 48vh, 500px);
+.harbour .trace b {font:720 17px/1.3 var(--mono)}
+.harbour .trace svg {margin-left:auto}
+.harbour .controlStudy {display:grid;gap:13px;line-height:1.6}
+.harbour .checkPicker {display:flex;gap:5px}
+.harbour .checkPicker button {flex:1;padding:8px}
+.harbour .ctrlGrid figure {border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.harbour .ctrlGrid canvas {width:100%;height:clamp(126px,19svh,193px)}
+.harbour .ctrlGrid figcaption {
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:14px;padding:6px 11px;background:#f5f2e8;
 }
-.harbour .classify button {
-  min-height: 52px;
+.harbour .ctrlGrid figcaption b {font:700 16px var(--mono)}
+.harbour .ctrlKey {display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.harbour .ctrlKey i {font:750 21px/1 var(--mono);vertical-align:middle}
+.harbour .ctrlKey span:last-child i {color:#ad3018}
+.harbour .controlStudy .warning {font-size:16px}
+@container (max-width:1110px) {
+  .harbour .mapSelect .sheetCode {display:none}
+  .harbour .atlas {grid-template-columns:minmax(0,1fr) 331px;gap:14px}
+  .harbour .readout .dragHint {display:none}
+  .harbour .readout output {margin-left:0;margin-right:auto}
+  .harbour .inspect .thumb span {flex-direction:column;gap:2px;padding:6px 2px}
+  .harbour :is(.journal,.fieldBook,.notebook,.evidencePanel) {padding:16px}
+  .harbour .siteHeader {gap:8px}
+  .harbour .siteHeader button {padding-inline:10px}
+  .harbour .where {gap:9px}
+  .harbour .siteStamp {height:44px;width:44px}
+  .harbour .sheet small {display:none}
 }
-.harbour .sheet canvas {
-  width: 100%;
-  height: clamp(142px, 23vh, 260px);
+@container (max-width:893px) {
+  .harbour .atlas {grid-template-columns:minmax(0,1fr);gap:14px}
+  .harbour #chart,.harbour .inspect #chart {height:clamp(306px,41svh,480px)}
+  .harbour .logPanel:not(.journal,.notebook) {display:grid;grid-template-columns:2fr 3fr}
+  .harbour .leadClue {border-right:1px solid var(--line);border-bottom:none}
+  .harbour .fieldBook {gap:12px}
+  .harbour .siteHeader {flex-wrap:wrap;margin-top:14px}
+  .harbour .siteStamp {display:none}
+  .harbour .where {flex:1}
+  .harbour .siteControl b {font-size:23px}
+  .harbour .inspect .thumb span {flex-direction:row;gap:5px;padding:7px}
+  .harbour .journal {grid-template-columns:1fr 1fr;gap:12px 18px}
+  .harbour .journal .between {grid-column:1;grid-row:1}
+  .harbour .journal .classify {grid-column:1;grid-row:2}
+  .harbour .journal .markHelp {grid-column:1;grid-row:3}
+  .harbour .journal .observationTip {grid-column:2;grid-row:1}
+  .harbour .journal .field {grid-column:2;grid-row:2/4}
+  .harbour .journal .field textarea {height:100%}
+  .harbour .journal .spotActions {grid-column:2;grid-row:4}
+  .harbour .journal .proceed {grid-column:1;grid-row:4}
+  .harbour .sheet small {display:block}
 }
-.harbour .sheet span {
-  padding: 11px 14px;
-  color: var(--ink);
+@container (max-width:667px) {
+  .harbour .siteHeader {margin:8px 0 10px;gap:5px 7px}
+  .harbour .evidenceTools {flex-basis:100%;margin-left:0;gap:7px}
+  .harbour .evidenceTools button {flex:1;min-height:44px;padding-inline:4px}
+  .harbour .siteHeader .freePin {padding:7px 4px;gap:4px}
+  .harbour .siteControl {gap:5px;margin:0}
+  .harbour .siteControl b {font-size:21px}
+  .harbour .coordinates {font-size:14px;letter-spacing:-0.45px}
+  .harbour #workspace .siteHeader button {font-size:14px}
+  .harbour .years {gap:5px;padding:6px 8px}
+  .harbour .mapSelect {display:block}
+  .harbour .years label > span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .harbour .years label {max-width:none}
+  .harbour .years select {padding-left:8px;padding-right:21px}
+  .harbour .years label:after {right:9px}
+  .harbour .revealBar {padding:2px 6px;gap:6px}
+  .harbour .revealBar button {gap:0;padding:6px 3px}
+  .harbour #workspace .revealBar button {font-size:14px}
+  .harbour .revealBar button svg {width:15px}
+  .harbour .readout {padding:4px 10px;font-size:14px;gap:7px}
+  .harbour .readout button {padding:7px;gap:4px;flex-shrink:0}
+  .harbour .readout output {line-height:1.25}
+  .harbour .logPanel:not(.journal,.notebook) {display:block}
+  .harbour .leadClue {padding:14px 16px;border-right:none}
+  .harbour .leadClue p {margin-top:5px}
+  .harbour #chart,.harbour .inspect #chart {height:clamp(292px,38svh,400px)}
+  .harbour .mapnav {right:7px;gap:2px}
+  .harbour .inspect .thumb span {flex-direction:column;gap:3px;padding:6px 1px}
+  .harbour .inspect .thumb canvas {height:45px}
+  .harbour .inspect .thumb b {font-size:15px}
+  .harbour .inspect .roll {padding:9px 8px}
+  .harbour .inspect .thumbnails {gap:6px}
+  .harbour .yearTitle {padding:6px 9px}
+  .harbour .yearTitle b {font-size:21px}
+  .harbour .yearTitle span {font-size:14px}
+  .harbour .journal {grid-template-columns:minmax(0,1fr)}
+  .harbour .journal > :is(.between,.classify,.markHelp,.observationTip,.field,.spotActions,.proceed) {grid-column:auto;grid-row:auto}
+  .harbour .circleStrip {flex-direction:column;padding:9px;align-items:stretch;gap:7px;margin:0 0 10px}
+  .harbour .circleStrip button {flex:1}
+  .harbour .evidencePanel {padding:13px}
+  .harbour .evidencePanel > .between {gap:8px}
+  .harbour .evidencePanel > .between button {padding:7px;gap:4px}
+  .harbour #workspace h2 {font-size:18px}
+  .harbour .sheet span {padding:9px 7px;gap:4px}
+  .harbour .sheet small {display:none}
+  .harbour .sheet b {font-size:15px}
+  .harbour .sheet canvas {height:clamp(130px,20svh,172px)}
+  .harbour .eachSheet label {display:grid;gap:5px}
+  .harbour .eachSheet select {font-size:16px}
+  .harbour .datesPair {gap:9px}
+  .harbour .ledger button {grid-template-columns:48px 78px minmax(0,1fr) 15px;gap:5px}
+  .harbour .verdict {padding:12px}
+  .harbour .sourceRow p {overflow-wrap:anywhere}
 }
-.harbour .sheet b {
-  font-size: 19px;
-  margin-right: auto;
-  color: var(--accent);
+@container (max-width:365px) {
+  .harbour .coordinates {font-size:14px}
+  .harbour .where {min-width:100%}
+  .harbour .siteHeader .freePin {margin-right:0}
+  .harbour .siteHeader .freePin span {display:none}
+  .harbour .siteHeader .freePin {min-width:44px;padding:7px 9px}
+  .harbour .siteHeader .evidenceTools {flex:1}
+  .harbour .evidenceTools button {gap:5px}
+  .harbour .evidenceTools button svg {display:none}
+  .harbour .thumb span {padding:7px 4px}
+  .harbour .thumb b {font-size:15px}
+  .harbour .inspect .thumb small {font-size:14px;letter-spacing:-.4px}
+  .harbour .ledger button {grid-template-columns:44px minmax(0,1fr) 16px}
+  .harbour .ledger button span:nth-of-type(2) {grid-row:2;grid-column:1/4}
+  .harbour .readout button svg {display:none}
+  .harbour .mapSelect select {font-size:15px}
 }
-.harbour .sheet {
-  box-shadow: var(--shadow);
+@media(max-width:630px) {
+  .harbour .controlStudy {gap:10px}
+  .harbour .checkPicker {flex-wrap:wrap}
+  .harbour .checkPicker button {flex:1 1 100%;width:100%}
+  .harbour .ctrlGrid {gap:7px}
+  .harbour .ctrlGrid canvas {height:132px}
+  .harbour .ctrlGrid figcaption {padding:7px 5px}
+  .harbour .ctrlGrid figcaption b {font-size:15px}
 }
-.notesbook .stack {
-  gap: 12px;
+.harbour #workspace .siteHeader .freePin {min-width:44px}
+.harbour .siteControl:has(#site.guide-target) {outline:3px solid #e5821e;outline-offset:3px}
+.harbour .years .field > span:first-child {color:#ffe7c3}
+.harbour .years .mapSelect:last-child label {flex-direction:row-reverse}
+.harbour .years .mapSelect:last-child label:after {right:calc(2em + 24px)}
+.harbour .siteHeader {margin-block:6px 14px}
+.harbour .mapSelect .sheetCode {font-size:14px}
+.harbour #workspace .pane [data-act=pan][aria-pressed=true] {border:2px solid white}
+.harbour #workspace .freePin[aria-pressed=true] {color:white}
+.harbour #workspace .thumb:focus-visible {outline-offset:0}
+@container (max-width:667px) {
+  .harbour .years .mapSelect:last-child label:after {right:9px}
+  .harbour .siteHeader {margin-block:2px 10px}
+  .harbour .ledger button:has(span:nth-of-type(2):only-child) {display:flex}
 }
-.harbour .warning {
-  color: #5e3726;
+@container (max-width:365px) {
+  .harbour .siteHeader .freePin {background:var(--white);border:1px solid var(--line)}
+  .harbour #workspace .siteHeader .freePin[aria-pressed=true] {background:var(--accent)}
 }
-@media (max-width: 960px) {
-  .harbour .atlas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .harbour #chart {
-    height: clamp(335px, 42vh, 540px);
-  }
-  .harbour .atlas > .stack:has(.pinPanel) {
-    grid-template-columns: 1fr 1fr;
-  }
-  .harbour .siteSelect {
-    width: 48%;
-  }
+.harbour .distance {display:flex;align-items:center;gap:7px;font-size:15px;color:#823518}
+.harbour .ledger button small {display:block;margin-top:2px;color:#823518}
+@container (max-width:1110px) {
+  .harbour .readout {display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:1px}
+  .harbour .readout .dragHint {display:block;line-height:1.35}
+  .harbour .readout .dragHint svg {display:none}
+  .harbour .readout output {grid-row:2}
+  .harbour .readout button {grid-row:1/3;grid-column:2}
 }
-@media (max-width: 650px) {
-  .harbour .titleRow {
-    align-items: center;
-  }
-  .harbour .titleRow h2 {
-    font-size: 19px;
-  }
-  .harbour .titleRow > div:first-child {
-    flex: 1;
-    min-width: 45%;
-  }
-  .harbour .siteSelect {
-    width: 42%;
-  }
-  .harbour .siteSelect label > span,
-  .harbour .years label > span:first-child {
-    display: none;
-  }
-  .harbour .siteSelect select {
-    font-size: 14px;
-    padding: 6px;
-  }
-  .harbour .over {
-    font-size: 10px;
-    letter-spacing: 0.05em;
-  }
-  .harbour .years select {
-    font-size: 14px;
-    padding: 8px 5px;
-    min-height: 40px;
-  }
-  .harbour .years {
-    gap: 3px;
-    padding: 5px 9px;
-  }
-  .harbour .atlas > .stack:has(.pinPanel) {
-    grid-template-columns: 1fr;
-  }
-  .harbour #chart,
-  .harbour .inspect #chart {
-    height: clamp(304px, 40vh, 415px);
-  }
-  .harbour .inspect .thumb span {
-    flex-direction: column;
-    gap: 2px;
-    padding: 5px 1px;
-  }
-  .harbour .inspect .thumb b {
-    font-size: 14px;
-  }
-  .harbour .thumb canvas {
-    height: 57px;
-  }
-  .inspect .roll {
-    padding: 10px;
-  }
-  .harbour .inspect .thumbnails {
-    gap: 5px;
-  }
-  .harbour .sheet span {
-    padding: 9px;
-    font-size: 13px;
-    gap: 5px;
-  }
-  .harbour .sheet b {
-    font-size: 16px;
-  }
-  .harbour .sheet canvas {
-    height: 132px;
-  }
-  .harbour .sheets {
-    gap: 7px;
-  }
-  .harbour .pinPanel {
-    gap: 10px;
-  }
-  .harbour .pinPanel p:not(.note) {
-    font-size: 15px;
-  }
-  .harbour .atlas {
-    gap: 12px;
-  }
-  .harbour .mapnav {
-    right: 9px;
-  }
+@container (min-width:668px) and (max-width:893px) {
+  .harbour .journal .distance {grid-column:2;grid-row:5}
 }
-@media (max-width: 380px) {
-  .harbour .sheet span svg {
-    display: none;
-  }
-  .thumb small {
-    font-size: 11px;
-  }
-  .harbour .sheet span {
-    font-size: 12px;
-  }
-}
-
-.harbour .siteSelect label,
-.harbour .years label {
-  position: relative;
-}
-.harbour :is(.siteSelect, .years) select {
-  appearance: none;
-  -webkit-appearance: none;
-  overflow: hidden;
-  padding-right: 26px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-height: 44px;
-}
-.harbour :is(.siteSelect, .years) label:after {
-  position: absolute;
-  content: '';
-  pointer-events: none;
-  height: 7px;
-  width: 7px;
-  right: 12px;
-  top: calc(50% - 6px);
-  transform: rotate(45deg);
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-}
-.harbour .years label {
-  max-width: 268px;
-}
-.harbour .years label:last-child {
-  justify-self: end;
-  width: 100%;
-  flex-direction: row;
-}
-.harbour .years select {
-  max-width: none;
-}
-@media (max-width: 620px) {
-  .harbour .siteSelect select {
-    font-size: 16px;
-  }
+.harbour .checkPicker b {font:760 16px var(--mono)}
+.harbour .ctrlCaption b {color:var(--ink)}
+.harbour .ctrlGrid figcaption {gap:8px}
+.harbour .ctrlGrid figcaption small {font:500 14px var(--mono);color:var(--sub)}
+.harbour .ctrlGrid figcaption span {margin-left:auto}
+.harbour .controlStudy details {padding:0 12px;background:var(--paper);border-radius:12px}
+.harbour .controlStudy details p {padding-bottom:13px}
+.harbour .controlStudy summary {min-height:44px}
+.harbour .siteControl:has(#site.guide-target) {outline-offset:0}
+@media (max-width:630px) {
+  .harbour .controlStudy .checkPicker button {flex:1 1 0%;width:auto}
+  .harbour .checkPicker button span, .harbour .ctrlGrid figcaption small {display:none}
+  .harbour .ctrlGrid figcaption {gap:3px}
+  .harbour .ctrlGrid figcaption span {letter-spacing:-.3px}
+  .harbour .ctrlCaption b {font-size:15px}
 }

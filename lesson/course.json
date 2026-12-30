@@ -3,12 +3,14 @@
     {
       "key": "main",
       "className": "w3 harbour",
-      "markup": "<div id=\"studio\"></div><dialog id=\"sheet\"></dialog><div id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div><div id=\"paper\"></div>",
+      "markup": "<div id=\"studio\" data-dd365-follow-language></div><dialog id=\"sheet\"></dialog><div id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div><div id=\"paper\"></div>",
       "entry": "room/main-boot.mjs",
       "styles": [
         "week-three/src/shared/base.css",
         "week-three/src/harbour/app.css",
-        "room/host.css"
+        "room/host.css",
+        "shared.css",
+        "week-three/src/garden/style.css"
       ],
       "constants": "main.json"
     }

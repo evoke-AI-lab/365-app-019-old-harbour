@@ -1,24 +1,23 @@
 {
   "slug": "old-harbour",
   "name": {
-    "zh-HK": "這裏曾經是海嗎？",
-    "en": "Was This the Sea?"
+    "zh-HK": "我的香港小花園",
+    "en": "My Little Hong Kong"
   },
   "tagline": {
-    "zh-HK": "今天站立的地方，在舊地圖中是哪裏？",
-    "en": "Was the ground beneath your feet once open water?"
+    "zh-HK": "如果可以收藏香港，你會先把哪座建築放進花園？",
+    "en": "Which piece of Hong Kong would you put in your garden first?"
   },
   "description": {
-    "zh-HK": "把同一枚圖釘放在四幅九龍半島歷史地圖上，拉動分界線，從地標、海岸線和位置誤差找出改變的時段。",
-    "en": "Track a pin across four historical Kowloon maps. Compare landmarks and shifting coastlines, then explain what the evidence can date."
+    "zh-HK": "轉動香港地標和交通工具的立體模型，從舊照片和史料尋找線索。每獲得一枚印章，便能把一件新收藏放進海濱花園，製作自己的明信片。",
+    "en": "Turn tiny Hong Kong landmarks and vehicles in 3D. Find clues in historic photos and records, earn stamps and arrange your favourite miniatures in a harbour garden to make a postcard."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "cross",
-    "stem"
+    "cross"
   ],
   "levels": [
     "primary",
@@ -31,5 +30,9 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-019-old-harbour/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-019-old-harbour/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-019-old-harbour/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }
