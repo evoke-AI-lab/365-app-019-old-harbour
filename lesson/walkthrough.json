@@ -1,0 +1,32 @@
+{
+  "garden": [
+    "#gardenView",
+    "#look",
+    "#claimPlace"
+  ],
+  "find": [
+    "#pickLandmark",
+    "#placeView",
+    "#look"
+  ],
+  "album": [
+    "#albumTheme",
+    "#albumExample",
+    "#albumStart"
+  ],
+  "map": [
+    "#site",
+    "#cut",
+    "control"
+  ],
+  "story": [
+    "inspect:0",
+    "#classify",
+    "#finding"
+  ],
+  "book": [
+    "#datesPair",
+    "#claim",
+    "#source"
+  ]
+}

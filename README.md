@@ -1,67 +1,66 @@
-# 019　這裏曾經是海嗎？ / Was This the Sea?
+# DD365 019　我的香港小花園 · My Little Hong Kong
 
-把同一枚圖釘放在四幅九龍半島歷史地圖上，拉動分界線，從地標、海岸線和位置誤差找出改變的時段。
+2027 年 1 月 19 日 · 歷史與地理 · `old-harbour` · Hillman classroom game
 
-Track a pin across four historical Kowloon maps. Compare landmarks and shifting coastlines, then explain what the evidence can date.
+## 先試一件收藏
 
-## 使用方法
+鐘樓旁的路軌通往哪裏？按「播放導賞」，跟隨志遠走進 1916 年的車站照片，放大看看。看完五段導賞或逐段閱讀，再答對五題，第一枚印章便會把鐘樓帶進你的花園。
 
-使用 Node.js 24 及 pnpm 10.33.0。獨立模式毋須登入，課堂操作在瀏覽器內完成。離開前請另存所需作品。請先以合成資料試用。
+八位虛構導賞員帶你走訪 48 處香港地標。每站有五張不同的實景或歷史照片，配以粵語旁白和書面繁體中文或英文字幕。按「照片與出處」逐張查證，再回到花園拖動立體模型，找出相同的特徵。可調整速度、靜音、放大、全螢幕播放，或選擇「分段閱讀」。答錯時可重溫相關片段，找出更合適的證據。
+
+| 本機入口 | 學生操作 | 可檢驗的成果 |
+| --- | --- | --- |
+| [海濱花園](http://localhost:3651/?tour=1#garden) | 聽粵語故事、查證照片，答對五題蓋印。按「換景」選背景，拖動模型、調整轉向和大小，種花、鋪路，選擇天色。 | 一張可匯出的花園明信片 |
+| [地標地圖](http://localhost:3651/?tour=1#find) | 選擇地標、放大位置、分辨相鄰的地點，查閱照片與出處。 | 一項有相片或史料支持的觀察 |
+| [印章簿](http://localhost:3651/?tour=1#album) | 翻閱八個主題、篩選已蓋印地點，比較兩座建築的故事。 | 能說明各枚印章年份的含義 |
+| [舊活動《這裏曾經是海嗎？》](http://localhost:3651/?tour=1#map) | 固定圖釘、移動分界線，比較四幅九龍舊圖。[逐年判讀](http://localhost:3651/?tour=1#story)後在[證據冊](http://localhost:3651/?tour=1#book)寫出限制。 | 含圖證、推論和限制的舊地圖圖卡 |
+
+在任何一頁按「操作教學」，跟隨三步導賞。[教師備課](http://localhost:3651/?prepare=20#garden)提供 5、10 和 20 分鐘教案。亦可試做[學生指定步驟](http://localhost:3651/?ddstep=2#find)。以上連結須啟動本機伺服器。使用靜態試用版時請開啟 `index.html` 或 `en.html`，保留同層的 `work/` 資料夾。錄音、圖像、模型和題目均隨附，只有按外部出處連結才須連線。
+
+「檔案」內的「儲存進度」會下載可重開的 `.dd365` 作品。影片或小測中途也可儲存，重開後可繼續。舊版花園和舊地圖作品都可讀取。找到下載檔後再確認。PNG 供展示和列印，功課 PDF 另從「回答與交功課」下載。請勿輸入個人資料。作品不會自動儲存或提交。
+
+[課堂指引](SUBJECT.md) · [五幕照片與授權](notices/week-three/PHOTOS.md) · [導賞錄音與對照相片](notices/week-three/TOURS.md) · [照片、史料及定位資料](notices/week-three/GARDEN.md) · [舊地圖與使用條款](notices/week-three/DATA.md) · [程式授權](LICENSE)
+
+## Try the first miniature
+
+Where do the tracks beside the Clock Tower lead? Choose **Watch tour** and join Chi Yuen in a 1916 station photograph. Enlarge it to follow the tracks. Watch or read the five scenes and solve all five questions. The first stamp brings the tower into your garden.
+
+Eight fictional guides introduce 48 Hong Kong landmarks. Each tour pairs five distinct photographs with Cantonese narration and English or Traditional Chinese captions. Open **Photo credits** to check each view. Turn the 3D miniature in the garden to compare its features. Pause, change speed, mute, enlarge a photo, use full screen or read at your own pace. If you miss a question, revisit its scene and try again.
+
+- **Garden** lets you arrange, rotate or resize buildings, plant trees, lay paths and choose four backdrops in three kinds of light. Select a stamp and write a short message for the postcard.
+- **Map** locates a site on simplified Hong Kong geography. Zoom, explore nearby sites and compare a photograph with its record.
+- **Stamps** opens the full collection. Revisit earned ink prints and explain what each date records.
+- **Old maps · Was This the Sea?** keeps the original activity. Hold one pin still on four historical maps, compare dates and explain the limits of the evidence.
+
+Each of the six views has a three-step **Walkthrough**. The local links above include a teacher plan and an assigned step. For a static review, open `en.html` with its adjacent `work/` directory. Recordings, models, photographs and questions are included. Only the external source links require a connection.
+
+Use **Files → Save progress** for an editable `.dd365` project. Save in the middle of a tour or quiz, then pick up where you left off. Earlier garden and historical map projects also open here. Check the download before confirming. Export a PNG for display or print. Use **My response** to download a separate classroom PDF. Work stays on the device until you share it. There is no automatic save or submission. Leave out personal data.
+
+[Teaching guide](SUBJECT.md) · [Tour photographs and licences](notices/week-three/PHOTOS.md) · [Audio and alternate photographs](notices/week-three/TOURS.md) · [Photographs, records and location data](notices/week-three/GARDEN.md) · [Historical map terms](notices/week-three/DATA.md) · [Code licence](LICENSE)
+
+
+## 本機開發 · Local development
+
+使用 Node.js 24 和 pnpm 10.33.0。獨立模式毋須登入。修改教材後可執行 `pnpm lesson` 並重新載入。請使用合成測試資料。下列指令依次安裝、測試及啟動開發伺服器。
+
+Use Node.js 24 and pnpm 10.33.0. Standalone mode needs no sign-in. After editing the lesson run `pnpm lesson` and reload. Use synthetic test data.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
-pnpm start
+pnpm dev
 ```
 
-本機試用 <http://localhost:3651/>。開發時可使用 `pnpm dev`。修改 `lesson/` 後執行 `pnpm lesson` 並重新載入。`public/work` 是建置結果。
+生產建置請選擇一種模式。入口模式的建置和執行須使用相同的 `PORTAL_URL`。下方網址只作測試。粵語導賞錄音已用 ElevenLabs 預先合成，學生使用時毋須連接 AI、外部地圖服務或使用 API 密鑰。
 
-## 365 入口
+Choose one production mode. A portal build and its runtime need the same `PORTAL_URL`. The sample host below is a placeholder. Cantonese narration was generated in advance with ElevenLabs. The app needs no live AI service, external map requests or API keys.
 
-建置和執行時設定同一個 `PORTAL_URL`。入口路徑是 `/old-harbour`，健康檢查是 `/old-harbour/api/health`。每次請求由入口簽發身分憑證。請勿把憑證、密鑰或學生資料放入前端。
+| 模式 · Mode | 建置 · Build | 執行 · Run | 健康檢查 · Health |
+| --- | --- | --- | --- |
+| 獨立 · Standalone | `pnpm build` | `pnpm start` | `/api/health` |
+| 入口 · Portal | `PORTAL_URL=https://portal.example.invalid pnpm build` | `PORTAL_URL=https://portal.example.invalid pnpm start` | `/old-harbour/api/health` |
+| 本機試用 · Static review | `node scripts/preview.mjs /absolute/path/to/a/new/folder` | `index.html` · `en.html` | — |
 
-```sh
-PORTAL_URL=https://example.invalid pnpm build
-PORTAL_URL=https://example.invalid pnpm start
-```
+課堂入口和原始碼位置見 [SUBJECT.md](SUBJECT.md)。`public/work/` 由建置產生。正式提供服務前請核對入口、教材及第三方資料的使用權。
 
-本專案的 [GitHub 原始碼](https://github.com/evoke-AI-lab/365-app-019-old-harbour) 與 `365.json` 的 `repoUrl` 相同。私人儲存庫只供獲授權成員使用。正式上架前須另行核對公開存取、素材授權、試教結果及入口設定。登記後保留原有 slug。詳見 [原始範本說明](TEMPLATE.md)。
-
-## Development
-
-Use Node.js 24 and pnpm 10.33.0. The first command block builds a standalone app with no login. Open the localhost link above. The second builds a portal app. Replace the example host at both build and run time. The portal signs each request. Identity credentials never belong in the browser. Health checks are on the app path followed by `/api/health`.
-
-The language of the portal navigation follows the signed-in user or browser. The classroom activities use written Traditional Chinese and retain their original language examples. Use synthetic data for testing. Save work explicitly before closing the tab.
-
-The learning activities are source modules, mounted directly on this Next.js page. Edit the entries below, run `pnpm lesson` and reload during development. Do not edit `public/work`. Keep the registered slug fixed. Check public access to `repoUrl` before portal registration. Clear media separately before redistribution.
-
-- `main` → `lesson/room/main-boot.mjs` → `lesson/week-three/src/harbour/main.js`
-
-## Source
-
-[https://github.com/evoke-AI-lab/365-app-template](https://github.com/evoke-AI-lab/365-app-template/tree/1ac2d7291f291a170032b360b342a7d3626c49c7) · 1ac2d7291f291a170032b360b342a7d3626c49c7
-
-MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教材各有授權範圍。 / Code is MIT. Separate rights apply to third-party code, logos, sample recordings, artwork and classroom materials.
-
-## 在課堂試用
-
-<img src="lesson/resources/app-icon.svg" width="48" height="48" alt="">  [課堂畫面 / Activity preview](catalogue/preview.webp)
-
-1. 在古今海岸線上顯示參考圈。開啟「教學」，選擇時間及提問，投影一條問題。結束投影後檢查剛才的操作是否保留。
-2. 「派題」只分享預設的活動和步驟。在同一裝置試用時可以列印任務紙。連結沿用入口的登入要求。
-3. 學生在「檔案」另存 `.dd365card`。這是三欄短答，作品本身須使用原有儲存或匯出方式。經學校原有渠道收回檔案後，在「看回應」開啟同一活動的學習卡，最多 50 張。
-
-教師桌和活動共用分頁，沒有獨立權限。只分享題目視窗。使用同頁投影時，先停止分享螢幕再返回回應。完成後清除回應、關閉分頁，並按校方指引處理已下載的檔案。
-
-「海岸線上的紅帆」是本作圖示。`lesson/mark.svg` 用於分頁，`catalogue/icon.png` 供目錄裁切。合併並公開後才可測試 `365.json` 的圖片網址。已登記作品須在入口另行核對圖示設定。修改提問請編輯 `lib/i18n.ts`，學科按鈕對應見 `lesson/room/routes.mjs`。
-
-## Classroom check
-
-1. Keep the pin still. Move the divider across the coastline and record two years. Open Teach, pick a duration and project a prompt. Return to the activity and check that the last change is still there.
-2. Assign shares the preset and the step only. Print a task sheet for a local trial. Portal links keep the existing sign-in requirements.
-3. In Files, save a `.dd365card` separately from any native project or export. Collect the three short answers through the school's existing channel. Review opens up to 50 cards for the same activity and view.
-
-The desk shares this tab with the learner and has no role gate. Share only the question window. Stop screen sharing before returning to responses. Clear responses, close the tab and handle downloaded files according to the school's policy.
-
-The compact tab icon is `lesson/mark.svg`. The directory crops `catalogue/icon.png`. Check the image URLs in `365.json` after the reviewed branch is merged and public. For existing listings, verify the portal's own image fields too. Edit prompts in `lib/i18n.ts` and subject bindings in `lesson/room/routes.mjs`. The language control applies to the shared tools and supported lesson screens.
+See [SUBJECT.md](SUBJECT.md) for the lesson entry and source map. The build generates `public/work/`. Verify portal configuration and rights to classroom materials and third-party data before distribution.
