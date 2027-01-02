@@ -64,3 +64,9 @@ Choose one production mode. A portal build and its runtime need the same `PORTAL
 課堂入口和原始碼位置見 [SUBJECT.md](SUBJECT.md)。`public/work/` 由建置產生。正式提供服務前請核對入口、教材及第三方資料的使用權。
 
 See [SUBJECT.md](SUBJECT.md) for the lesson entry and source map. The build generates `public/work/`. Verify portal configuration and rights to classroom materials and third-party data before distribution.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留探索記錄和花園佈置。匯出的圖片及影片請另存。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps your discoveries and garden layout. Save exported images and films separately. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.
