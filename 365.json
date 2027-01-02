@@ -34,5 +34,43 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "香港歷史",
+        "地標",
+        "交通工具",
+        "舊照片",
+        "史料",
+        "海港",
+        "明信片"
+      ],
+      "en": [
+        "Hong Kong history",
+        "landmarks",
+        "transport",
+        "archival photographs",
+        "historical evidence",
+        "harbour",
+        "postcard"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "請學生轉動一件香港地標或交通工具模型，先記下一處容易辨認的細節。再從舊照片找出相同位置，對照史料，分開記錄看得見的事實和自己的推測。\n\n選兩件收藏放進花園，製作一張海港明信片。請同伴只憑一條照片線索及一句說明，猜出其中一件收藏。",
+      "en": "Rotate a landmark or vehicle and note a distinctive feature. Find it in a historic photograph and check the accompanying record. Write down one visible fact and one inference separately.\n\nArrange two miniatures in the garden and make a harbour postcard. Give a partner one clue from a photograph and a sentence to identify a miniature."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "模型和舊照片有差異，應怎樣核對？",
+          "en": "How should we investigate differences between a model and a photograph?"
+        },
+        "answer": {
+          "zh-HK": "先查看照片的年份、拍攝方向和遮擋物，再找另一項記錄核對。把未能確認的地方標成待查，並寫出還需要甚麼資料。",
+          "en": "Check the date, viewpoint and obstructions, then look for a second record. Label what remains uncertain and describe the evidence still needed."
+        }
+      }
+    ]
+  }
 }
